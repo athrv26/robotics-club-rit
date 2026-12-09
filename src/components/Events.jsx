@@ -13,7 +13,7 @@ export default function Events({ events, loading }) {
     <section id="events">
       <div className="container">
         <SectionHeader
-          number={4}
+          number={6}
           title="Upcoming"
           fadedTitle="Events"
           label="REGISTER NOW"
