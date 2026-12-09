@@ -2,19 +2,27 @@ import { API_URL } from "../config";
 import { previewData } from "../data/previewData";
 const REQUIRED_ARRAYS = [
   "events",
+  "projects",
+  "publications",
   "achievements",
   "sponsors",
   "team"
 ];
+const FALLBACK_KEYS = new Set(["projects", "publications"]);
 function normaliseData(data) {
   const safeData =
     data && typeof data === "object" && !Array.isArray(data)
       ? data
       : {};
   return REQUIRED_ARRAYS.reduce((result, key) => {
-    result[key] = Array.isArray(safeData[key])
-      ? safeData[key]
-      : [];
+    const value = safeData[key];
+    if (Array.isArray(value) && (!FALLBACK_KEYS.has(key) || value.length > 0)) {
+      result[key] = value;
+    } else if (FALLBACK_KEYS.has(key)) {
+      result[key] = previewData[key];
+    } else {
+      result[key] = [];
+    }
     return result;
   }, {});
 }

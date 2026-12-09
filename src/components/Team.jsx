@@ -6,7 +6,7 @@ export default function Team({ team, loading }) {
     <section id="team">
       <div className="container">
         <SectionHeader
-          number={5}
+          number={7}
           title="The"
           fadedTitle="Crew"
           label="CORE TEAM"

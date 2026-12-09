@@ -6,7 +6,7 @@ export default function Achievements({ achievements, loading }) {
     <section id="achievements">
       <div className="container">
         <SectionHeader
-          number={3}
+          number={5}
           title="Chasing"
           fadedTitle="Perfection"
           label="TIMELINE"
@@ -43,6 +43,9 @@ export default function Achievements({ achievements, loading }) {
                     </h3>
                     <div className="achievement-event">
                       //{" "}
+                      {achievement.type
+                        ? `${achievement.type} · `
+                        : ""}
                       {achievement.event ||
                         "Event Name Placeholder"}
                     </div>
@@ -57,6 +60,24 @@ export default function Achievements({ achievements, loading }) {
                         )}
                       </ul>
                     )}
+                  </div>
+                  <div className="achievement-media hud-corners">
+                    {achievement.image ? (
+                      <img
+                        src={achievement.image}
+                        alt={
+                          achievement.rank ||
+                          achievement.event ||
+                          "Achievement photo"
+                        }
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.style.display =
+                            "none";
+                        }}
+                      />
+                    ) : null}
+                    <span>ACHIEVEMENT_LOG</span>
                   </div>
                 </article>
               );
