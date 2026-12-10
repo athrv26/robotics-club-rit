@@ -1260,6 +1260,22 @@ button {
   letter-spacing: 0.14em;
   margin-top: 10px;
 }
+
+.member-linkedin {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 2px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  transition: color 0.3s ease;
+}
+
+.member-linkedin:hover {
+  color: var(--red);
+}
 footer {
   position: relative;
   z-index: 2;

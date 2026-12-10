@@ -1,4 +1,5 @@
-export const API_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL";
+export const API_URL =
+  import.meta.env.VITE_GOOGLE_SHEETS_API_URL?.trim() || "";
 export const SITE_CONFIG = {
   clubName: "Robotics Club RIT",
   instituteName: "Rajarambapu Institute of Technology",

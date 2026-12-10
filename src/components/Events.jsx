@@ -45,8 +45,7 @@ export default function Events({ events, loading }) {
                     "Event details will appear here."}
                 </p>
                 <div className="event-venue">
-                  VENUE // ROBOTICS_LAB, MECHATRONICS
-                  DEPT.
+                  VENUE // {event.venue || "ROBOTICS LAB, MECHATRONICS DEPT."}
                 </div>
                 {isUsableLink(event.registerUrl) ? (
                   <a

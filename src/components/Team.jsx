@@ -1,4 +1,11 @@
 import SectionHeader from "./SectionHeader";
+function isUsableLink(url) {
+  return (
+    typeof url === "string" &&
+    url.trim() !== "" &&
+    url.trim() !== "#"
+  );
+}
 export default function Team({ team, loading }) {
   const hasMembers =
     Array.isArray(team) && team.length > 0;
@@ -60,6 +67,16 @@ export default function Team({ team, loading }) {
                     )}`}
                   >
                     {member.phone}
+                  </a>
+                )}
+                {isUsableLink(member.linkedin) && (
+                  <a
+                    className="member-linkedin"
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LINKEDIN <span>↗</span>
                   </a>
                 )}
               </article>
